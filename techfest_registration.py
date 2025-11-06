@@ -23,3 +23,19 @@ else:
     print("\nRegistered Participants:")
     for i, participant in enumerate(participants, start=1):
         print(f"{i}. {participant['name']} - {participant['track']}")
+
+seen_names = set()
+duplicates = set()
+
+for p in participants:
+    name = p["name"]
+    if name in seen_names:
+            duplicates.add(name)
+    else:
+        seen_names.add(name)
+
+if duplicates:
+    for name in duplicates:
+        print(f"\nDuplicate name found!: {name}")
+else:
+    print("\nNo duplicate name found!")
